@@ -234,8 +234,8 @@ class schism_grid(zdata):
                  hc.set_ticks(ticks)
 
         #plot grid line
-        if fmt==0 or ec!=None: #plot grid
-           if ec==None: ec='k'
+        if fmt==0 or ec is not None: #plot grid
+           if ec is None: ec='k'
            hg1=plot(*self.lines(wrap=wrap,dx_wrap=dx_wrap,xy=xy).T,lw=lw[0],color=ec,**args)
 
         #plot boundary line
