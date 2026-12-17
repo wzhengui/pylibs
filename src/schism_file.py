@@ -5201,7 +5201,7 @@ class schism_check(zdata):
           if self.fmt==3:
              sfm=ttk.Frame(master=fm); sfm.grid(row=2,column=0,sticky='W',pady=5)
              tk.Checkbutton(master=sfm,text='scatter',variable=p.sctr,onvalue=1,offvalue=0).grid(row=0,column=0,sticky='W')
-             ttk.Combobox(sfm,textvariable=p.style,values=['point','color','both'],width=6).grid(row=0,column=1,sticky='W',padx=2)
+             ttk.Combobox(sfm,textvariable=p.style,values=['point','color','both','mass'],width=6).grid(row=0,column=1,sticky='W',padx=2)
              ttk.Label(master=sfm,text='  zoom').grid(row=0,column=2,sticky='W')
              ttk.Entry(sfm,textvariable=p.srat,width=10).grid(row=0,column=3,sticky='W',padx=2)
              tk.Checkbutton(master=sfm,text='grid',variable=p.grid,onvalue=1,offvalue=0).grid(row=0,column=4)
@@ -5363,6 +5363,8 @@ class schism_check(zdata):
                hg=scatter(xi,yi,s=data*srat,c='r')
             elif p.style.get()=='color':
                hg=scatter(xi,yi,s=srat*10,c=data,cmap='jet')
+            elif p.style.get()=='mass':
+               hg=scatter(xi,yi,s=data2*data*srat,c='r')
             else:
                hg=scatter(xi,yi,s=data2*srat,c=data,cmap='jet')#; data=data2
             p.hp=gca(); slimit(gd.x,gd.y,data); pfmt=2
